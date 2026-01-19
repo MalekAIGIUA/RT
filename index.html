@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرعاية التنفسية - علم وهندسة التنفس الإنساني</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+    }
+    
+    * {
+      scroll-behavior: smooth;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0ea5e9 100%);
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .lung-animation {
+      animation: breathe 4s ease-in-out infinite;
+    }
+    
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: #22c55e;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .info-box {
+      border-right: 4px solid #22c55e;
+    }
+    
+    .pulse-dot {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gray-50">
+  <div id="app" class="h-full overflow-auto"><!-- Navigation -->
+   <nav class="gradient-bg sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="flex items-center justify-between h-16"><!-- Logo -->
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+        <svg class="w-6 h-6 text-sky-600" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C8.5 2 5.5 4.5 4.5 8c-1 3.5 0 7 3 9l1 6h7l1-6c3-2 4-5.5 3-9-1-3.5-4-6-7.5-6zm-1 16h2v2h-2v-2zm1-3c-2 0-4-1.5-4-4s2-4 4-4 4 1.5 4 4-2 4-4 4z" />
+        </svg>
+       </div><span id="nav-title" class="text-white font-bold text-lg hidden sm:block">الرعاية التنفسية</span>
+      </div><!-- Desktop Menu -->
+      <div class="hidden lg:flex items-center gap-6"><button onclick="showSection('home')" class="nav-link text-white text-sm hover:text-green-300 transition active" data-section="home">الرئيسية</button> <button onclick="showSection('what')" class="nav-link text-white text-sm hover:text-green-300 transition" data-section="what">ما هي الرعاية التنفسية؟</button> <button onclick="showSection('fields')" class="nav-link text-white text-sm hover:text-green-300 transition" data-section="fields">المجالات</button> <button onclick="showSection('specialist')" class="nav-link text-white text-sm hover:text-green-300 transition" data-section="specialist">أخصائي العلاج</button> <button onclick="showSection('future')" class="nav-link text-white text-sm hover:text-green-300 transition" data-section="future">التخصصات المستقبلية</button> <button onclick="showSection('myths')" class="nav-link text-white text-sm hover:text-green-300 transition" data-section="myths">الأخطاء الشائعة</button>
+      </div><!-- Mobile Menu Button --> <button onclick="toggleMobileMenu()" class="lg:hidden text-white p-2">
+       <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="hidden lg:hidden pb-4">
+      <div class="flex flex-col gap-2"><button onclick="showSection('home'); toggleMobileMenu();" class="text-white text-right py-2 hover:text-green-300">الرئيسية</button> <button onclick="showSection('what'); toggleMobileMenu();" class="text-white text-right py-2 hover:text-green-300">ما هي الرعاية التنفسية؟</button> <button onclick="showSection('fields'); toggleMobileMenu();" class="text-white text-right py-2 hover:text-green-300">المجالات</button> <button onclick="showSection('specialist'); toggleMobileMenu();" class="text-white text-right py-2 hover:text-green-300">أخصائي العلاج</button> <button onclick="showSection('future'); toggleMobileMenu();" class="text-white text-right py-2 hover:text-green-300">التخصصات المستقبلية</button> <button onclick="showSection('myths'); toggleMobileMenu();" class="text-white text-right py-2 hover:text-green-300">الأخطاء الشائعة</button>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main><!-- Home Section -->
+    <section id="section-home" class="section-content"><!-- Hero -->
+     <div class="gradient-bg text-white py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4">
+       <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="fade-in">
+         <div class="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-2 mb-6"><span class="pulse-dot w-2 h-2 bg-green-400 rounded-full"></span> <span class="text-sm">تخصص طبي متقدم</span>
+         </div>
+         <h1 id="hero-title" class="text-3xl lg:text-5xl font-bold mb-4 leading-tight">الرعاية التنفسية</h1>
+         <p id="hero-subtitle" class="text-xl lg:text-2xl text-sky-100 mb-6">علم وهندسة التنفس الإنساني</p>
+         <p class="text-sky-100 mb-8 leading-relaxed">نقدم لكم رحلة شاملة في عالم الرعاية التنفسية، التخصص الطبي الذي يُعنى بصحة الجهاز التنفسي وتحسين جودة حياة المرضى من خلال أحدث التقنيات والعلاجات.</p>
+         <div class="flex flex-wrap gap-4"><button onclick="showSection('what')" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-medium transition transform hover:scale-105"> اكتشف المزيد </button> <button onclick="showSection('specialist')" class="bg-white/20 hover:bg-white/30 text-white px-6 py-3 rounded-lg font-medium transition"> تعرف على الأخصائي </button>
+         </div>
+        </div><!-- Hero Illustration -->
+        <div class="relative flex justify-center">
+         <div class="relative w-80 h-80 lg:w-96 lg:h-96"><!-- Background Circle -->
+          <div class="absolute inset-0 bg-white/10 rounded-full lung-animation"></div><!-- Therapist & Patient Illustration -->
+          <svg class="w-full h-full" viewbox="0 0 400 400" fill="none"><!-- Background elements --> <circle cx="200" cy="200" r="180" fill="rgba(255,255,255,0.1)" /> <!-- Hospital bed --> <rect x="80" y="280" width="200" height="20" rx="5" fill="#e0f2fe" /> <rect x="70" y="300" width="10" height="30" fill="#94a3b8" /> <rect x="280" y="300" width="10" height="30" fill="#94a3b8" /> <!-- Patient --> <ellipse cx="180" cy="240" rx="40" ry="50" fill="#fef3c7" /> <circle cx="180" cy="180" r="35" fill="#fde68a" /> <circle cx="170" cy="175" r="4" fill="#374151" /> <circle cx="190" cy="175" r="4" fill="#374151" /> <path d="M175 190 Q180 195 185 190" stroke="#374151" stroke-width="2" fill="none" /> <!-- Oxygen mask on patient --> <path d="M160 185 Q180 200 200 185" stroke="#22c55e" stroke-width="3" fill="none" /> <rect x="165" y="182" width="30" height="15" rx="5" fill="#86efac" opacity="0.7" /> <!-- Therapist --> <ellipse cx="280" cy="220" rx="35" ry="60" fill="#0ea5e9" /> <circle cx="280" cy="150" r="30" fill="#fde68a" /> <circle cx="272" cy="145" r="3" fill="#374151" /> <circle cx="288" cy="145" r="3" fill="#374151" /> <path d="M275 158 Q280 162 285 158" stroke="#374151" stroke-width="2" fill="none" /> <!-- Stethoscope --> <path d="M260 170 Q240 200 250 220" stroke="#374151" stroke-width="3" fill="none" /> <circle cx="250" cy="225" r="8" fill="#374151" /> <!-- Ventilator machine --> <rect x="300" y="180" width="60" height="100" rx="8" fill="#1e40af" /> <rect x="310" y="190" width="40" height="30" rx="4" fill="#3b82f6" /> <circle cx="320" cy="250" r="8" fill="#22c55e" /> <circle cx="340" cy="250" r="8" fill="#fbbf24" /> <!-- Tubes --> <path d="M300 210 Q270 210 260 200" stroke="#86efac" stroke-width="4" fill="none" /> <!-- Lungs icon floating --> <g transform="translate(100, 80)">
+            <path d="M30 20 Q20 30 20 50 Q20 70 35 75 Q45 70 45 50 Q45 30 35 20 Z" fill="#22c55e" opacity="0.8" />
+            <path d="M50 20 Q60 30 60 50 Q60 70 45 75 Q35 70 35 50 Q35 30 45 20 Z" fill="#22c55e" opacity="0.8" />
+            <path d="M40 15 L40 75" stroke="#166534" stroke-width="3" />
+           </g>
+          </svg>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Quick Stats -->
+     <div class="bg-white py-12 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4">
+       <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center p-6 bg-sky-50 rounded-xl">
+         <div class="text-3xl lg:text-4xl font-bold text-sky-600 mb-2">
+          24/7
+         </div>
+         <p class="text-gray-600 text-sm">رعاية متواصلة</p>
+        </div>
+        <div class="text-center p-6 bg-green-50 rounded-xl">
+         <div class="text-3xl lg:text-4xl font-bold text-green-600 mb-2">
+          +50
+         </div>
+         <p class="text-gray-600 text-sm">تقنية علاجية</p>
+        </div>
+        <div class="text-center p-6 bg-blue-50 rounded-xl">
+         <div class="text-3xl lg:text-4xl font-bold text-blue-600 mb-2">
+          ملايين
+         </div>
+         <p class="text-gray-600 text-sm">مرضى مستفيدين</p>
+        </div>
+        <div class="text-center p-6 bg-amber-50 rounded-xl">
+         <div class="text-3xl lg:text-4xl font-bold text-amber-600 mb-2">
+          100%
+         </div>
+         <p class="text-gray-600 text-sm">التزام بالجودة</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Breathing Process Infographic -->
+     <div class="py-16 bg-gradient-to-b from-white to-sky-50">
+      <div class="max-w-7xl mx-auto px-4">
+       <h2 class="text-2xl lg:text-3xl font-bold text-center text-gray-800 mb-4">كيف تعمل عملية التنفس؟</h2>
+       <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">فهم آلية التنفس الطبيعية يساعدنا على إدراك أهمية الرعاية التنفسية</p>
+       <div class="grid lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-lg card-hover text-center">
+         <div class="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-sky-600" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2l3 6 6.5 1-5 4.5L18 20l-6-3.5L6 20l1.5-6.5-5-4.5L9 8z" />
+          </svg>
+         </div>
+         <h3 class="font-bold text-gray-800 mb-2">1. الشهيق</h3>
+         <p class="text-gray-600 text-sm">ينقبض الحجاب الحاجز ويتمدد الصدر لسحب الهواء</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg card-hover text-center">
+         <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-green-600" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+          </svg>
+         </div>
+         <h3 class="font-bold text-gray-800 mb-2">2. تبادل الغازات</h3>
+         <p class="text-gray-600 text-sm">ينتقل الأكسجين للدم ويخرج ثاني أكسيد الكربون</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg card-hover text-center">
+         <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewbox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+         </div>
+         <h3 class="font-bold text-gray-800 mb-2">3. نقل الأكسجين</h3>
+         <p class="text-gray-600 text-sm">يحمل الدم الأكسجين لجميع خلايا الجسم</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg card-hover text-center">
+         <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-amber-600" fill="currentColor" viewbox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+          </svg>
+         </div>
+         <h3 class="font-bold text-gray-800 mb-2">4. الزفير</h3>
+         <p class="text-gray-600 text-sm">يرتخي الحجاب الحاجز ويخرج الهواء المحمل بالفضلات</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- What is Respiratory Care Section -->
+    <section id="section-what" class="section-content hidden">
+     <div class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+       <div class="text-center mb-12"><span class="inline-block bg-sky-100 text-sky-600 px-4 py-2 rounded-full text-sm font-medium mb-4">التعريف الشامل</span>
+        <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">ما هي الرعاية التنفسية؟</h1>
+        <p class="text-gray-600 max-w-3xl mx-auto">تعرف على هذا التخصص الطبي الحيوي الذي يجمع بين العلم والتكنولوجيا لخدمة المرضى</p>
+       </div><!-- Definition Card -->
+       <div class="bg-gradient-to-r from-sky-600 to-blue-700 rounded-3xl p-8 lg:p-12 text-white mb-12">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+         <div>
+          <h2 class="text-2xl font-bold mb-4">تعريف الرعاية التنفسية</h2>
+          <p class="text-sky-100 leading-relaxed mb-6">الرعاية التنفسية هي تخصص طبي مستقل يُعنى بتقييم وعلاج وتأهيل المرضى الذين يعانون من اضطرابات في الجهاز التنفسي والقلب الرئوي. يعمل أخصائيو العلاج التنفسي تحت إشراف طبي لتقديم رعاية شاملة تهدف إلى تحسين وظائف الرئة وجودة الحياة.</p>
+          <div class="flex flex-wrap gap-3"><span class="bg-white/20 px-4 py-2 rounded-full text-sm">تخصص معتمد</span> <span class="bg-white/20 px-4 py-2 rounded-full text-sm">رعاية متكاملة</span> <span class="bg-white/20 px-4 py-2 rounded-full text-sm">تقنيات حديثة</span>
+          </div>
+         </div><!-- Respiratory System Illustration -->
+         <div class="flex justify-center">
+          <svg class="w-64 h-64" viewbox="0 0 200 200" fill="none"><!-- Trachea --> <path d="M100 30 L100 80" stroke="#86efac" stroke-width="12" stroke-linecap="round" /> <!-- Bronchi --> <path d="M100 80 Q80 90 70 110" stroke="#86efac" stroke-width="8" stroke-linecap="round" /> <path d="M100 80 Q120 90 130 110" stroke="#86efac" stroke-width="8" stroke-linecap="round" /> <!-- Left Lung --> <path d="M70 110 Q40 120 35 150 Q35 180 60 185 Q85 185 90 160 Q95 130 70 110" fill="#22c55e" opacity="0.7" /> <!-- Right Lung --> <path d="M130 110 Q160 120 165 150 Q165 180 140 185 Q115 185 110 160 Q105 130 130 110" fill="#22c55e" opacity="0.7" /> <!-- Bronchioles Left --> <path d="M70 115 Q55 130 50 150" stroke="#166534" stroke-width="2" /> <path d="M70 115 Q65 135 65 155" stroke="#166534" stroke-width="2" /> <path d="M70 115 Q75 140 80 160" stroke="#166534" stroke-width="2" /> <!-- Bronchioles Right --> <path d="M130 115 Q145 130 150 150" stroke="#166534" stroke-width="2" /> <path d="M130 115 Q135 135 135 155" stroke="#166534" stroke-width="2" /> <path d="M130 115 Q125 140 120 160" stroke="#166534" stroke-width="2" /> <!-- Alveoli dots --> <circle cx="45" cy="160" r="3" fill="#166534" /> <circle cx="55" cy="170" r="3" fill="#166534" /> <circle cx="70" cy="175" r="3" fill="#166534" /> <circle cx="155" cy="160" r="3" fill="#166534" /> <circle cx="145" cy="170" r="3" fill="#166534" /> <circle cx="130" cy="175" r="3" fill="#166534" /> <!-- Nose/Mouth indicator --> <ellipse cx="100" cy="20" rx="15" ry="10" fill="#fde68a" /> <circle cx="95" cy="18" r="2" fill="#374151" /> <circle cx="105" cy="18" r="2" fill="#374151" />
+          </svg>
+         </div>
+        </div>
+       </div><!-- Goals Section -->
+       <div class="mb-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">الأهداف الرئيسية للرعاية التنفسية</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+         <div class="info-box bg-white p-6 rounded-xl shadow-md">
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 bg-sky-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-2xl">🫁</span>
+           </div>
+           <div>
+            <h3 class="font-bold text-gray-800 mb-2">تحسين التهوية الرئوية</h3>
+            <p class="text-gray-600 text-sm">ضمان وصول الأكسجين الكافي لجميع أنسجة الجسم وإزالة ثاني أكسيد الكربون بفعالية</p>
+           </div>
+          </div>
+         </div>
+         <div class="info-box bg-white p-6 rounded-xl shadow-md">
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-2xl">💪</span>
+           </div>
+           <div>
+            <h3 class="font-bold text-gray-800 mb-2">إعادة التأهيل</h3>
+            <p class="text-gray-600 text-sm">مساعدة المرضى على استعادة قدراتهم التنفسية بعد الأمراض أو العمليات الجراحية</p>
+           </div>
+          </div>
+         </div>
+         <div class="info-box bg-white p-6 rounded-xl shadow-md">
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-2xl">🏥</span>
+           </div>
+           <div>
+            <h3 class="font-bold text-gray-800 mb-2">دعم الحياة</h3>
+            <p class="text-gray-600 text-sm">توفير التنفس الصناعي للمرضى غير القادرين على التنفس بشكل مستقل</p>
+           </div>
+          </div>
+         </div>
+         <div class="info-box bg-white p-6 rounded-xl shadow-md">
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-2xl">📊</span>
+           </div>
+           <div>
+            <h3 class="font-bold text-gray-800 mb-2">التشخيص والتقييم</h3>
+            <p class="text-gray-600 text-sm">إجراء فحوصات وظائف الرئة وتحليل غازات الدم لتقييم الحالة التنفسية</p>
+           </div>
+          </div>
+         </div>
+         <div class="info-box bg-white p-6 rounded-xl shadow-md">
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-2xl">💊</span>
+           </div>
+           <div>
+            <h3 class="font-bold text-gray-800 mb-2">العلاج بالأدوية الاستنشاقية</h3>
+            <p class="text-gray-600 text-sm">إعطاء الأدوية عبر الجهاز التنفسي مباشرة لتأثير أسرع وأكثر فعالية</p>
+           </div>
+          </div>
+         </div>
+         <div class="info-box bg-white p-6 rounded-xl shadow-md">
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 bg-rose-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-2xl">🛡️</span>
+           </div>
+           <div>
+            <h3 class="font-bold text-gray-800 mb-2">الوقاية والتثقيف</h3>
+            <p class="text-gray-600 text-sm">تعليم المرضى كيفية الوقاية من المضاعفات وإدارة حالتهم بشكل صحيح</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Target Groups -->
+       <div class="bg-sky-50 rounded-3xl p-8 lg:p-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">من يحتاج الرعاية التنفسية؟</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+         <div class="bg-white p-6 rounded-xl shadow-sm flex items-center gap-4">
+          <div class="w-16 h-16 bg-gradient-to-br from-sky-400 to-blue-500 rounded-full flex items-center justify-center text-white text-2xl">
+           🌬️
+          </div>
+          <div>
+           <h3 class="font-bold text-gray-800">مرضى الربو</h3>
+           <p class="text-gray-600 text-sm">إدارة النوبات والسيطرة على الأعراض</p>
+          </div>
+         </div>
+         <div class="bg-white p-6 rounded-xl shadow-sm flex items-center gap-4">
+          <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white text-2xl">
+           🫁
+          </div>
+          <div>
+           <h3 class="font-bold text-gray-800">مرضى الانسداد الرئوي المزمن</h3>
+           <p class="text-gray-600 text-sm">تحسين التنفس وجودة الحياة</p>
+          </div>
+         </div>
+         <div class="bg-white p-6 rounded-xl shadow-sm flex items-center gap-4">
+          <div class="w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center text-white text-2xl">
+           🏥
+          </div>
+          <div>
+           <h3 class="font-bold text-gray-800">مرضى ما بعد العمليات</h3>
+           <p class="text-gray-600 text-sm">منع مضاعفات التنفس بعد الجراحة</p>
+          </div>
+         </div>
+         <div class="bg-white p-6 rounded-xl shadow-sm flex items-center gap-4">
+          <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-rose-500 rounded-full flex items-center justify-center text-white text-2xl">
+           👶
+          </div>
+          <div>
+           <h3 class="font-bold text-gray-800">الأطفال الخدج</h3>
+           <p class="text-gray-600 text-sm">دعم التنفس للمواليد المبتسرين</p>
+          </div>
+         </div>
+         <div class="bg-white p-6 rounded-xl shadow-sm flex items-center gap-4">
+          <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-violet-500 rounded-full flex items-center justify-center text-white text-2xl">
+           😴
+          </div>
+          <div>
+           <h3 class="font-bold text-gray-800">مرضى انقطاع التنفس النومي</h3>
+           <p class="text-gray-600 text-sm">علاج اضطرابات التنفس أثناء النوم</p>
+          </div>
+         </div>
+         <div class="bg-white p-6 rounded-xl shadow-sm flex items-center gap-4">
+          <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-teal-500 rounded-full flex items-center justify-center text-white text-2xl">
+           🦠
+          </div>
+          <div>
+           <h3 class="font-bold text-gray-800">مرضى الالتهابات الرئوية</h3>
+           <p class="text-gray-600 text-sm">علاج ودعم التنفس خلال العدوى</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Fields Section -->
+    <section id="section-fields" class="section-content hidden">
+     <div class="py-16 bg-gradient-to-b from-sky-50 to-white">
+      <div class="max-w-7xl mx-auto px-4">
+       <div class="text-center mb-12"><span class="inline-block bg-green-100 text-green-600 px-4 py-2 rounded-full text-sm font-medium mb-4">مجالات متنوعة</span>
+        <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">مجالات الرعاية التنفسية</h1>
+        <p class="text-gray-600 max-w-3xl mx-auto">تمتد الرعاية التنفسية عبر مجالات متعددة لتغطي جميع احتياجات المرضى</p>
+       </div><!-- Hospital Care -->
+       <div class="mb-8">
+        <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+         <div class="grid lg:grid-cols-2">
+          <div class="p-8 lg:p-12">
+           <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center"><span class="text-2xl">🏥</span>
+            </div>
+            <h2 class="text-xl font-bold text-gray-800">العناية بالجهاز التنفسي في المستشفيات</h2>
+           </div>
+           <p class="text-gray-600 mb-6 leading-relaxed">تشمل الرعاية التنفسية داخل المستشفى العمل في وحدات العناية المركزة، غرف العمليات، وأقسام الطوارئ. يقوم الأخصائي بإدارة أجهزة التنفس الصناعي، مراقبة غازات الدم، وتقديم العلاجات الاستنشاقية.</p>
+           <ul class="space-y-3">
+            <li class="flex items-center gap-3 text-gray-700"><span class="w-2 h-2 bg-green-500 rounded-full"></span> إدارة التنفس الصناعي في العناية المركزة</li>
+            <li class="flex items-center gap-3 text-gray-700"><span class="w-2 h-2 bg-green-500 rounded-full"></span> دعم التنفس أثناء وبعد العمليات</li>
+            <li class="flex items-center gap-3 text-gray-700"><span class="w-2 h-2 bg-green-500 rounded-full"></span> علاج حالات الفشل التنفسي الحاد</li>
+           </ul>
+          </div>
+          <div class="bg-gradient-to-br from-sky-500 to-blue-600 p-8 flex items-center justify-center">
+           <svg class="w-48 h-48" viewbox="0 0 200 200" fill="none"><!-- Hospital building --> <rect x="40" y="60" width="120" height="120" rx="10" fill="white" opacity="0.9" /> <rect x="55" y="75" width="30" height="25" rx="3" fill="#0ea5e9" /> <rect x="115" y="75" width="30" height="25" rx="3" fill="#0ea5e9" /> <rect x="55" y="115" width="30" height="25" rx="3" fill="#0ea5e9" /> <rect x="115" y="115" width="30" height="25" rx="3" fill="#0ea5e9" /> <rect x="85" y="140" width="30" height="40" rx="3" fill="#1e40af" /> <!-- Cross --> <rect x="95" y="30" width="10" height="35" fill="white" /> <rect x="85" y="40" width="30" height="10" fill="white" /> <!-- Heartbeat line --> <path d="M20 100 L50 100 L60 80 L70 120 L80 90 L90 110 L100 100 L180 100" stroke="#22c55e" stroke-width="3" fill="none" />
+           </svg>
+          </div>
+         </div>
+        </div>
+       </div><!-- Home Care -->
+       <div class="mb-8">
+        <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+         <div class="grid lg:grid-cols-2">
+          <div class="bg-gradient-to-br from-green-500 to-emerald-600 p-8 flex items-center justify-center order-2 lg:order-1">
+           <svg class="w-48 h-48" viewbox="0 0 200 200" fill="none"><!-- House --> <path d="M100 30 L30 90 L30 170 L170 170 L170 90 Z" fill="white" opacity="0.9" /> <path d="M100 30 L30 90 L170 90 Z" fill="#fef3c7" /> <!-- Door --> <rect x="85" y="120" width="30" height="50" rx="3" fill="#92400e" /> <!-- Windows --> <rect x="50" y="100" width="25" height="25" rx="3" fill="#0ea5e9" /> <rect x="125" y="100" width="25" height="25" rx="3" fill="#0ea5e9" /> <!-- Person with oxygen --> <circle cx="160" cy="130" r="15" fill="#fde68a" /> <ellipse cx="160" cy="155" rx="12" ry="15" fill="#3b82f6" /> <!-- Oxygen tank --> <rect x="175" y="125" width="15" height="35" rx="5" fill="#22c55e" /> <path d="M180 130 Q165 135 160 140" stroke="#22c55e" stroke-width="2" />
+           </svg>
+          </div>
+          <div class="p-8 lg:p-12 order-1 lg:order-2">
+           <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center"><span class="text-2xl">🏠</span>
+            </div>
+            <h2 class="text-xl font-bold text-gray-800">رعاية المرضى المنزلية</h2>
+           </div>
+           <p class="text-gray-600 mb-6 leading-relaxed">تقديم الرعاية التنفسية في منازل المرضى المصابين بأمراض تنفسية مزمنة، مما يحسن جودة حياتهم ويقلل من الحاجة للتنويم بالمستشفى.</p>
+           <ul class="space-y-3">
+            <li class="flex items-center gap-3 text-gray-700"><span class="w-2 h-2 bg-green-500 rounded-full"></span> إعداد وتشغيل أجهزة الأكسجين المنزلية</li>
+            <li class="flex items-center gap-3 text-gray-700"><span class="w-2 h-2 bg-green-500 rounded-full"></span> متابعة مرضى التنفس الصناعي المنزلي</li>
+            <li class="flex items-center gap-3 text-gray-700"><span class="w-2 h-2 bg-green-500 rounded-full"></span> تدريب المرضى وأسرهم على استخدام الأجهزة</li>
+           </ul>
+          </div>
+         </div>
+        </div>
+       </div><!-- Emergency Care -->
+       <div class="mb-8">
+        <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+         <div class="grid lg:grid-cols-2">
+          <div class="p-8 lg:p-12">
+           <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center"><span class="text-2xl">🚨</span>
+            </div>
+            <h2 class="text-xl font-bold text-gray-800">الرعاية التنفسية في الطوارئ</h2>
+           </div>
+           <p class="text-gray-600 mb-6 leading-relaxed">التدخل السريع في حالات الطوارئ التنفسية مثل نوبات الربو الحادة، الاختناق، والفشل التنفسي الحاد. يعمل الأخصائي جنباً إلى جنب مع فريق الطوارئ.</p>
+           <ul class="space-y-3">
+            <li class="flex items-center gap-3 text-gray-700"><span class="w-2 h-2 bg-red-500 rounded-full"></span> إجراءات الإنعاش القلبي الرئوي</li>
+            <li class="flex items-center gap-3 text-gray-700"><span class="w-2 h-2 bg-red-500 rounded-full"></span> التنبيب الرغامي الطارئ</li>
+            <li class="flex items-center gap-3 text-gray-700"><span class="w-2 h-2 bg-red-500 rounded-full"></span> علاج النوبات التنفسية الحادة</li>
+           </ul>
+          </div>
+          <div class="bg-gradient-to-br from-red-500 to-rose-600 p-8 flex items-center justify-center">
+           <svg class="w-48 h-48" viewbox="0 0 200 200" fill="none"><!-- Ambulance --> <rect x="30" y="80" width="120" height="70" rx="10" fill="white" /> <rect x="130" y="100" width="40" height="50" rx="5" fill="white" /> <!-- Wheels --> <circle cx="60" cy="160" r="15" fill="#374151" /> <circle cx="60" cy="160" r="8" fill="#9ca3af" /> <circle cx="140" cy="160" r="15" fill="#374151" /> <circle cx="140" cy="160" r="8" fill="#9ca3af" /> <!-- Cross --> <rect x="75" y="95" width="8" height="30" fill="#ef4444" /> <rect x="65" y="105" width="28" height="8" fill="#ef4444" /> <!-- Light --> <rect x="70" y="65" width="30" height="15" rx="5" fill="#ef4444" /> <!-- Flash lines --> <path d="M85 50 L85 60" stroke="#fbbf24" stroke-width="3" /> <path d="M75 55 L80 62" stroke="#fbbf24" stroke-width="3" /> <path d="M95 55 L90 62" stroke="#fbbf24" stroke-width="3" />
+           </svg>
+          </div>
+         </div>
+        </div>
+       </div><!-- Other Fields Grid -->
+       <div class="grid md:grid-cols-2 gap-6"><!-- Pulmonary Rehab -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+         <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center"><span class="text-2xl">🏃</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800">إعادة التأهيل الرئوي</h3>
+         </div>
+         <p class="text-gray-600 mb-4">برامج شاملة تجمع بين التمارين الرياضية والتثقيف الصحي لتحسين القدرة التنفسية والبدنية للمرضى.</p>
+         <div class="bg-amber-50 p-4 rounded-xl">
+          <ul class="space-y-2 text-sm text-gray-700">
+           <li>• تمارين التنفس والاسترخاء</li>
+           <li>• تدريبات التحمل البدني</li>
+           <li>• تقنيات تنظيف المجاري الهوائية</li>
+          </ul>
+         </div>
+        </div><!-- Sleep Medicine -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+         <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center"><span class="text-2xl">😴</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800">طب النوم</h3>
+         </div>
+         <p class="text-gray-600 mb-4">تشخيص وعلاج اضطرابات التنفس أثناء النوم مثل انقطاع التنفس النومي باستخدام أجهزة CPAP وBiPAP.</p>
+         <div class="bg-purple-50 p-4 rounded-xl">
+          <ul class="space-y-2 text-sm text-gray-700">
+           <li>• دراسات النوم التشخيصية</li>
+           <li>• ضبط أجهزة الضغط الهوائي</li>
+           <li>• متابعة المرضى وتعديل العلاج</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Specialist Section -->
+    <section id="section-specialist" class="section-content hidden">
+     <div class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+       <div class="text-center mb-12"><span class="inline-block bg-blue-100 text-blue-600 px-4 py-2 rounded-full text-sm font-medium mb-4">الأخصائي المتخصص</span>
+        <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">أخصائي العلاج التنفسي</h1>
+        <p class="text-gray-600 max-w-3xl mx-auto">تعرف على المؤهلات والمهارات والمهام اليومية لأخصائي العلاج التنفسي</p>
+       </div><!-- Qualifications -->
+       <div class="bg-gradient-to-r from-blue-600 to-sky-500 rounded-3xl p-8 lg:p-12 text-white mb-12">
+        <h2 class="text-2xl font-bold mb-6">المؤهلات العلمية والتدريب المطلوب</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+         <div class="bg-white/20 backdrop-blur rounded-xl p-6 text-center">
+          <div class="text-4xl mb-3">
+           🎓
+          </div>
+          <h3 class="font-bold mb-2">درجة البكالوريوس</h3>
+          <p class="text-sm text-sky-100">4 سنوات في تخصص العلاج التنفسي أو علوم الرعاية التنفسية</p>
+         </div>
+         <div class="bg-white/20 backdrop-blur rounded-xl p-6 text-center">
+          <div class="text-4xl mb-3">
+           📋
+          </div>
+          <h3 class="font-bold mb-2">التدريب السريري</h3>
+          <p class="text-sm text-sky-100">تدريب عملي مكثف في المستشفيات تحت إشراف متخصصين</p>
+         </div>
+         <div class="bg-white/20 backdrop-blur rounded-xl p-6 text-center">
+          <div class="text-4xl mb-3">
+           📜
+          </div>
+          <h3 class="font-bold mb-2">الترخيص المهني</h3>
+          <p class="text-sm text-sky-100">اجتياز امتحان الهيئة الصحية للحصول على الترخيص</p>
+         </div>
+         <div class="bg-white/20 backdrop-blur rounded-xl p-6 text-center">
+          <div class="text-4xl mb-3">
+           📚
+          </div>
+          <h3 class="font-bold mb-2">التعليم المستمر</h3>
+          <p class="text-sm text-sky-100">حضور دورات وورش عمل لتحديث المعرفة والمهارات</p>
+         </div>
+        </div>
+       </div><!-- Daily Tasks -->
+       <div class="mb-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">المهام اليومية في المستشفى</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+         <div class="bg-sky-50 p-6 rounded-xl">
+          <div class="w-10 h-10 bg-sky-500 rounded-lg flex items-center justify-center text-white mb-4"><span>1</span>
+          </div>
+          <h3 class="font-bold text-gray-800 mb-2">تقييم المرضى</h3>
+          <p class="text-gray-600 text-sm">فحص المرضى وتقييم حالتهم التنفسية وقراءة نتائج الفحوصات</p>
+         </div>
+         <div class="bg-green-50 p-6 rounded-xl">
+          <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center text-white mb-4"><span>2</span>
+          </div>
+          <h3 class="font-bold text-gray-800 mb-2">إدارة أجهزة التنفس</h3>
+          <p class="text-gray-600 text-sm">ضبط وإدارة أجهزة التنفس الصناعي ومراقبة المرضى المتصلين بها</p>
+         </div>
+         <div class="bg-blue-50 p-6 rounded-xl">
+          <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-white mb-4"><span>3</span>
+          </div>
+          <h3 class="font-bold text-gray-800 mb-2">العلاج بالأكسجين</h3>
+          <p class="text-gray-600 text-sm">تحديد وتطبيق طرق إعطاء الأكسجين المناسبة لكل مريض</p>
+         </div>
+         <div class="bg-amber-50 p-6 rounded-xl">
+          <div class="w-10 h-10 bg-amber-500 rounded-lg flex items-center justify-center text-white mb-4"><span>4</span>
+          </div>
+          <h3 class="font-bold text-gray-800 mb-2">العلاج الاستنشاقي</h3>
+          <p class="text-gray-600 text-sm">إعطاء الأدوية عبر أجهزة الاستنشاق والنيبولايزر</p>
+         </div>
+         <div class="bg-purple-50 p-6 rounded-xl">
+          <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center text-white mb-4"><span>5</span>
+          </div>
+          <h3 class="font-bold text-gray-800 mb-2">تنظيف المجاري الهوائية</h3>
+          <p class="text-gray-600 text-sm">إجراء شفط الإفرازات وتقنيات تنظيف الرئتين</p>
+         </div>
+         <div class="bg-rose-50 p-6 rounded-xl">
+          <div class="w-10 h-10 bg-rose-500 rounded-lg flex items-center justify-center text-white mb-4"><span>6</span>
+          </div>
+          <h3 class="font-bold text-gray-800 mb-2">التوثيق والتقارير</h3>
+          <p class="text-gray-600 text-sm">توثيق العلاجات وكتابة التقارير والتواصل مع الفريق الطبي</p>
+         </div>
+        </div>
+       </div><!-- Equipment -->
+       <div class="bg-gray-50 rounded-3xl p-8 lg:p-12 mb-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">الأجهزة التي يعمل عليها الأخصائي</h2>
+        <div class="grid md:grid-cols-3 gap-8"><!-- Ventilator -->
+         <div class="bg-white p-6 rounded-2xl shadow-md text-center card-hover">
+          <div class="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-sky-100 to-blue-100 rounded-2xl flex items-center justify-center">
+           <svg class="w-20 h-20" viewbox="0 0 100 100" fill="none"><rect x="20" y="20" width="60" height="70" rx="8" fill="#0369a1" /> <rect x="28" y="28" width="44" height="25" rx="4" fill="#7dd3fc" /> <circle cx="38" cy="70" r="8" fill="#22c55e" /> <circle cx="62" cy="70" r="8" fill="#fbbf24" /> <path d="M50 55 L50 10" stroke="#0369a1" stroke-width="4" /> <path d="M50 10 Q70 10 80 25" stroke="#0369a1" stroke-width="4" fill="none" />
+           </svg>
+          </div>
+          <h3 class="font-bold text-gray-800 mb-2">جهاز التنفس الصناعي</h3>
+          <p class="text-gray-600 text-sm">يوفر دعم التنفس للمرضى غير القادرين على التنفس بشكل مستقل</p>
+         </div><!-- Spirometer -->
+         <div class="bg-white p-6 rounded-2xl shadow-md text-center card-hover">
+          <div class="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-green-100 to-emerald-100 rounded-2xl flex items-center justify-center">
+           <svg class="w-20 h-20" viewbox="0 0 100 100" fill="none"><rect x="30" y="15" width="40" height="60" rx="5" fill="#059669" /> <rect x="38" y="23" width="24" height="20" rx="3" fill="#6ee7b7" /> <path d="M45 50 L45 60 L55 60 L55 50" fill="#047857" /> <path d="M50 75 L50 95" stroke="#059669" stroke-width="6" /> <ellipse cx="50" cy="95" rx="15" ry="5" fill="#059669" /> <!-- Graph line --> <path d="M40 35 L45 30 L50 38 L55 28 L60 33" stroke="#047857" stroke-width="2" fill="none" />
+           </svg>
+          </div>
+          <h3 class="font-bold text-gray-800 mb-2">جهاز قياس وظائف الرئة</h3>
+          <p class="text-gray-600 text-sm">يقيس قدرة الرئتين وتدفق الهواء لتشخيص الأمراض التنفسية</p>
+         </div><!-- Oxygen Equipment -->
+         <div class="bg-white p-6 rounded-2xl shadow-md text-center card-hover">
+          <div class="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-amber-100 to-orange-100 rounded-2xl flex items-center justify-center">
+           <svg class="w-20 h-20" viewbox="0 0 100 100" fill="none"><!-- Oxygen tank --> <rect x="35" y="20" width="30" height="60" rx="15" fill="#0ea5e9" /> <rect x="42" y="10" width="16" height="15" rx="3" fill="#0369a1" /> <text x="50" y="55" text-anchor="middle" fill="white" font-size="16" font-weight="bold">
+             O₂
+            </text> <!-- Gauge --> <circle cx="50" cy="35" r="8" fill="white" /> <path d="M50 35 L50 30" stroke="#ef4444" stroke-width="2" /> <!-- Tube --> <path d="M65 50 Q80 50 85 60 Q90 70 85 80" stroke="#86efac" stroke-width="4" fill="none" /> <ellipse cx="85" cy="85" rx="10" ry="8" fill="#86efac" />
+           </svg>
+          </div>
+          <h3 class="font-bold text-gray-800 mb-2">أجهزة العلاج بالأكسجين</h3>
+          <p class="text-gray-600 text-sm">توفر الأكسجين الإضافي للمرضى عبر أنابيب أو أقنعة متنوعة</p>
+         </div>
+        </div>
+       </div><!-- Communication Skills -->
+       <div class="bg-gradient-to-r from-purple-600 to-pink-500 rounded-3xl p-8 lg:p-12 text-white">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+         <div>
+          <h2 class="text-2xl font-bold mb-4">مهارات التواصل مع المرضى</h2>
+          <p class="text-purple-100 mb-6">يحتاج أخصائي العلاج التنفسي لمهارات تواصل ممتازة للتعامل مع المرضى وأسرهم، خاصة في الأوقات الصعبة.</p>
+          <ul class="space-y-4">
+           <li class="flex items-start gap-3"><span class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">✓</span> <span>شرح الإجراءات بطريقة بسيطة ومفهومة</span></li>
+           <li class="flex items-start gap-3"><span class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">✓</span> <span>تهدئة المرضى القلقين خاصة أثناء ضيق التنفس</span></li>
+           <li class="flex items-start gap-3"><span class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">✓</span> <span>تدريب المرضى على استخدام الأجهزة المنزلية</span></li>
+           <li class="flex items-start gap-3"><span class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">✓</span> <span>التعاون الفعال مع الفريق الطبي متعدد التخصصات</span></li>
+          </ul>
+         </div>
+         <div class="flex justify-center">
+          <svg class="w-64 h-64" viewbox="0 0 200 200" fill="none"><!-- Speech bubbles --> <path d="M40 60 Q40 40 70 40 L130 40 Q160 40 160 60 L160 100 Q160 120 130 120 L80 120 L60 140 L60 120 Q40 120 40 100 Z" fill="white" opacity="0.9" /> <circle cx="70" cy="80" r="5" fill="#8b5cf6" /> <circle cx="100" cy="80" r="5" fill="#8b5cf6" /> <circle cx="130" cy="80" r="5" fill="#8b5cf6" /> <!-- Person 1 --> <circle cx="60" cy="160" r="20" fill="#fde68a" /> <ellipse cx="60" cy="190" rx="18" ry="20" fill="#0ea5e9" /> <!-- Person 2 --> <circle cx="140" cy="160" r="20" fill="#fde68a" /> <ellipse cx="140" cy="190" rx="18" ry="20" fill="#22c55e" /> <!-- Heart connection --> <path d="M85 160 Q100 145 115 160" stroke="#ec4899" stroke-width="3" fill="none" /> <path d="M100 155 L100 145 M95 150 L105 150" stroke="#ec4899" stroke-width="2" />
+          </svg>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Future Specializations Section -->
+    <section id="section-future" class="section-content hidden">
+     <div class="py-16 bg-gradient-to-b from-blue-50 to-white">
+      <div class="max-w-7xl mx-auto px-4">
+       <div class="text-center mb-12"><span class="inline-block bg-purple-100 text-purple-600 px-4 py-2 rounded-full text-sm font-medium mb-4">نظرة مستقبلية</span>
+        <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">التخصصات المستقبلية</h1>
+        <p class="text-gray-600 max-w-3xl mx-auto">استكشف التطورات والتخصصات الناشئة في مجال الرعاية التنفسية</p>
+       </div>
+       <div class="grid lg:grid-cols-2 gap-8"><!-- Pediatric -->
+        <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+         <div class="bg-gradient-to-r from-pink-500 to-rose-500 p-6">
+          <div class="flex items-center gap-4">
+           <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center"><span class="text-4xl">👶</span>
+           </div>
+           <div>
+            <h2 class="text-xl font-bold text-white">علاج تنفسي للأطفال والخدج</h2>
+            <p class="text-pink-100">تخصص دقيق ومتنامي</p>
+           </div>
+          </div>
+         </div>
+         <div class="p-6">
+          <p class="text-gray-600 mb-4">تخصص متقدم يركز على الرعاية التنفسية للأطفال حديثي الولادة والخدج الذين يحتاجون لرعاية خاصة بسبب عدم اكتمال نمو رئاتهم.</p>
+          <ul class="space-y-2 text-sm">
+           <li class="flex items-center gap-2 text-gray-700"><span class="text-pink-500">●</span> إدارة أجهزة التنفس للخدج</li>
+           <li class="flex items-center gap-2 text-gray-700"><span class="text-pink-500">●</span> علاج متلازمة الضائقة التنفسية</li>
+           <li class="flex items-center gap-2 text-gray-700"><span class="text-pink-500">●</span> إعطاء السيرفاكتانت للرئتين</li>
+          </ul>
+         </div>
+        </div><!-- Home Care -->
+        <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+         <div class="bg-gradient-to-r from-green-500 to-emerald-500 p-6">
+          <div class="flex items-center gap-4">
+           <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center"><span class="text-4xl">🏠</span>
+           </div>
+           <div>
+            <h2 class="text-xl font-bold text-white">العناية التنفسية المنزلية</h2>
+            <p class="text-green-100">مستقبل الرعاية الصحية</p>
+           </div>
+          </div>
+         </div>
+         <div class="p-6">
+          <p class="text-gray-600 mb-4">مجال متنامي يهدف لنقل الرعاية التنفسية للمنازل، مما يحسن راحة المرضى ويقلل تكاليف الرعاية الصحية.</p>
+          <ul class="space-y-2 text-sm">
+           <li class="flex items-center gap-2 text-gray-700"><span class="text-green-500">●</span> مراقبة المرضى عن بُعد</li>
+           <li class="flex items-center gap-2 text-gray-700"><span class="text-green-500">●</span> أجهزة تنفس منزلية متطورة</li>
+           <li class="flex items-center gap-2 text-gray-700"><span class="text-green-500">●</span> تطبيقات الهاتف للمتابعة</li>
+          </ul>
+         </div>
+        </div><!-- Rare Diseases -->
+        <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+         <div class="bg-gradient-to-r from-purple-500 to-violet-500 p-6">
+          <div class="flex items-center gap-4">
+           <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center"><span class="text-4xl">🔬</span>
+           </div>
+           <div>
+            <h2 class="text-xl font-bold text-white">أبحاث أمراض الرئة النادرة</h2>
+            <p class="text-purple-100">حدود جديدة للعلم</p>
+           </div>
+          </div>
+         </div>
+         <div class="p-6">
+          <p class="text-gray-600 mb-4">أبحاث متقدمة في أمراض الرئة النادرة مثل التليف الكيسي، والتليف الرئوي مجهول السبب، وأمراض الرئة الخلالية.</p>
+          <ul class="space-y-2 text-sm">
+           <li class="flex items-center gap-2 text-gray-700"><span class="text-purple-500">●</span> العلاج الجيني للأمراض الوراثية</li>
+           <li class="flex items-center gap-2 text-gray-700"><span class="text-purple-500">●</span> أدوية بيولوجية متخصصة</li>
+           <li class="flex items-center gap-2 text-gray-700"><span class="text-purple-500">●</span> زراعة الرئة والخلايا الجذعية</li>
+          </ul>
+         </div>
+        </div><!-- Technology -->
+        <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+         <div class="bg-gradient-to-r from-cyan-500 to-blue-500 p-6">
+          <div class="flex items-center gap-4">
+           <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center"><span class="text-4xl">🤖</span>
+           </div>
+           <div>
+            <h2 class="text-xl font-bold text-white">التكنولوجيا الحديثة</h2>
+            <p class="text-cyan-100">الذكاء الاصطناعي والروبوتات</p>
+           </div>
+          </div>
+         </div>
+         <div class="p-6">
+          <p class="text-gray-600 mb-4">دمج التكنولوجيا المتقدمة في الرعاية التنفسية لتحسين التشخيص والعلاج ومراقبة المرضى.</p>
+          <ul class="space-y-2 text-sm">
+           <li class="flex items-center gap-2 text-gray-700"><span class="text-cyan-500">●</span> الذكاء الاصطناعي في التشخيص</li>
+           <li class="flex items-center gap-2 text-gray-700"><span class="text-cyan-500">●</span> أجهزة تنفس ذكية ومتكيفة</li>
+           <li class="flex items-center gap-2 text-gray-700"><span class="text-cyan-500">●</span> الواقع الافتراضي في التأهيل</li>
+          </ul>
+         </div>
+        </div>
+       </div><!-- Future Tech Showcase -->
+       <div class="mt-12 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 rounded-3xl p-8 lg:p-12 text-white">
+        <div class="text-center mb-8">
+         <h2 class="text-2xl font-bold mb-2">تقنيات المستقبل في الرعاية التنفسية</h2>
+         <p class="text-purple-100">ابتكارات تُغير مستقبل الرعاية الصحية التنفسية</p>
+        </div>
+        <div class="grid md:grid-cols-4 gap-6">
+         <div class="text-center">
+          <div class="w-20 h-20 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="text-3xl">🧬</span>
+          </div>
+          <h3 class="font-bold">الطب الشخصي</h3>
+          <p class="text-sm text-purple-100">علاج مخصص لكل مريض</p>
+         </div>
+         <div class="text-center">
+          <div class="w-20 h-20 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="text-3xl">📱</span>
+          </div>
+          <h3 class="font-bold">التطبيب عن بُعد</h3>
+          <p class="text-sm text-purple-100">استشارات ومتابعة افتراضية</p>
+         </div>
+         <div class="text-center">
+          <div class="w-20 h-20 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="text-3xl">⌚</span>
+          </div>
+          <h3 class="font-bold">أجهزة قابلة للارتداء</h3>
+          <p class="text-sm text-purple-100">مراقبة مستمرة للتنفس</p>
+         </div>
+         <div class="text-center">
+          <div class="w-20 h-20 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="text-3xl">🌐</span>
+          </div>
+          <h3 class="font-bold">الأجهزة المتصلة</h3>
+          <p class="text-sm text-purple-100">إنترنت الأشياء الطبية</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Common Myths Section -->
+    <section id="section-myths" class="section-content hidden">
+     <div class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+       <div class="text-center mb-12"><span class="inline-block bg-red-100 text-red-600 px-4 py-2 rounded-full text-sm font-medium mb-4">تصحيح المفاهيم</span>
+        <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">الأخطاء الشائعة</h1>
+        <p class="text-gray-600 max-w-3xl mx-auto">دعونا نصحح بعض المفاهيم الخاطئة حول العلاج التنفسي والرعاية التنفسية</p>
+       </div><!-- Myth 1 -->
+       <div class="mb-8">
+        <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-3xl p-8 border-r-4 border-red-500">
+         <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+           <div class="flex items-center gap-3 mb-4"><span class="text-3xl">❌</span>
+            <h2 class="text-xl font-bold text-red-600">الخطأ الشائع</h2>
+           </div>
+           <p class="text-gray-700 text-lg mb-4">"العلاج التنفسي هو نفسه العلاج الطبيعي"</p>
+           <div class="flex items-center gap-3 mb-4 mt-8"><span class="text-3xl">✅</span>
+            <h2 class="text-xl font-bold text-green-600">الحقيقة</h2>
+           </div>
+           <p class="text-gray-600 leading-relaxed">العلاج التنفسي تخصص مستقل تماماً يركز على الجهاز التنفسي والقلب الرئوي، بينما العلاج الطبيعي يركز على الجهاز العضلي الهيكلي والحركة. كلاهما تخصصات طبية مهمة لكنها مختلفة في التدريب والمهام والأجهزة المستخدمة.</p>
+          </div>
+          <div class="flex justify-center">
+           <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-xl shadow-md text-center">
+             <div class="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-3"><span class="text-2xl">🫁</span>
+             </div>
+             <h3 class="font-bold text-sky-600 text-sm">العلاج التنفسي</h3>
+             <p class="text-xs text-gray-500 mt-1">الجهاز التنفسي</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-md text-center">
+             <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3"><span class="text-2xl">💪</span>
+             </div>
+             <h3 class="font-bold text-green-600 text-sm">العلاج الطبيعي</h3>
+             <p class="text-xs text-gray-500 mt-1">الجهاز الحركي</p>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Myth 2 -->
+       <div class="mb-8">
+        <div class="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-3xl p-8 border-r-4 border-amber-500">
+         <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div class="order-2 lg:order-1 flex justify-center">
+           <div class="bg-white p-6 rounded-2xl shadow-md">
+            <h3 class="font-bold text-gray-800 mb-4 text-center">مهام العلاج التنفسي</h3>
+            <div class="space-y-3">
+             <div class="flex items-center gap-3 bg-sky-50 p-3 rounded-lg"><span>🔬</span> <span class="text-sm">فحوصات وظائف الرئة</span>
+             </div>
+             <div class="flex items-center gap-3 bg-green-50 p-3 rounded-lg"><span>💨</span> <span class="text-sm">العلاج بالأكسجين</span>
+             </div>
+             <div class="flex items-center gap-3 bg-purple-50 p-3 rounded-lg"><span>🏥</span> <span class="text-sm">التنفس الصناعي</span>
+             </div>
+             <div class="flex items-center gap-3 bg-amber-50 p-3 rounded-lg"><span>💊</span> <span class="text-sm">العلاج الاستنشاقي</span>
+             </div>
+             <div class="flex items-center gap-3 bg-rose-50 p-3 rounded-lg"><span>🏃</span> <span class="text-sm">إعادة التأهيل الرئوي</span>
+             </div>
+            </div>
+           </div>
+          </div>
+          <div class="order-1 lg:order-2">
+           <div class="flex items-center gap-3 mb-4"><span class="text-3xl">❌</span>
+            <h2 class="text-xl font-bold text-red-600">الخطأ الشائع</h2>
+           </div>
+           <p class="text-gray-700 text-lg mb-4">"العلاج التنفسي مجرد إعطاء أكسجين"</p>
+           <div class="flex items-center gap-3 mb-4 mt-8"><span class="text-3xl">✅</span>
+            <h2 class="text-xl font-bold text-green-600">الحقيقة</h2>
+           </div>
+           <p class="text-gray-600 leading-relaxed">العلاج بالأكسجين جزء صغير فقط من الرعاية التنفسية. يشمل التخصص إدارة أجهزة التنفس الصناعي، فحوصات وظائف الرئة، العلاج الاستنشاقي، إعادة التأهيل الرئوي، طب النوم، وغيرها الكثير.</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Myth 3 -->
+       <div class="mb-8">
+        <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-3xl p-8 border-r-4 border-blue-500">
+         <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+           <div class="flex items-center gap-3 mb-4"><span class="text-3xl">❌</span>
+            <h2 class="text-xl font-bold text-red-600">الخطأ الشائع</h2>
+           </div>
+           <p class="text-gray-700 text-lg mb-4">"أخصائي العلاج التنفسي مجرد فني أجهزة"</p>
+           <div class="flex items-center gap-3 mb-4 mt-8"><span class="text-3xl">✅</span>
+            <h2 class="text-xl font-bold text-green-600">الحقيقة</h2>
+           </div>
+           <p class="text-gray-600 leading-relaxed">أخصائي العلاج التنفسي متخصص طبي مؤهل يحمل درجة علمية ويمر بتدريب سريري مكثف. يقوم بتقييم المرضى، اتخاذ قرارات علاجية، تعديل إعدادات الأجهزة بناءً على حالة المريض، وتثقيف المرضى وأسرهم. هو شريك أساسي في الفريق الطبي.</p>
+          </div>
+          <div class="flex justify-center">
+           <div class="relative">
+            <div class="w-48 h-48 bg-gradient-to-br from-blue-400 to-sky-500 rounded-full flex items-center justify-center">
+             <svg class="w-32 h-32" viewbox="0 0 100 100" fill="none"><!-- Doctor figure --> <circle cx="50" cy="30" r="18" fill="#fde68a" /> <ellipse cx="50" cy="70" rx="25" ry="30" fill="white" /> <!-- Stethoscope --> <path d="M35 55 Q25 60 25 75" stroke="#374151" stroke-width="3" fill="none" /> <circle cx="25" cy="78" r="5" fill="#374151" /> <!-- Clipboard --> <rect x="60" y="50" width="20" height="28" rx="2" fill="#fbbf24" /> <rect x="63" y="55" width="14" height="2" fill="#92400e" /> <rect x="63" y="60" width="14" height="2" fill="#92400e" /> <rect x="63" y="65" width="10" height="2" fill="#92400e" />
+             </svg>
+            </div>
+            <div class="absolute -top-2 -right-2 bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-xs font-bold">
+             متخصص طبي
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Myth 4 -->
+       <div class="mb-8">
+        <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-3xl p-8 border-r-4 border-green-500">
+         <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div class="flex justify-center order-2 lg:order-1">
+           <div class="bg-white p-6 rounded-2xl shadow-md">
+            <h3 class="font-bold text-gray-800 mb-4 text-center">العلاج التنفسي الوقائي</h3>
+            <div class="grid grid-cols-2 gap-3">
+             <div class="bg-green-50 p-3 rounded-lg text-center"><span class="text-2xl block mb-1">🚭</span> <span class="text-xs">برامج الإقلاع عن التدخين</span>
+             </div>
+             <div class="bg-blue-50 p-3 rounded-lg text-center"><span class="text-2xl block mb-1">🏃</span> <span class="text-xs">تمارين التنفس</span>
+             </div>
+             <div class="bg-purple-50 p-3 rounded-lg text-center"><span class="text-2xl block mb-1">📚</span> <span class="text-xs">تثقيف المرضى</span>
+             </div>
+             <div class="bg-amber-50 p-3 rounded-lg text-center"><span class="text-2xl block mb-1">💉</span> <span class="text-xs">برامج التطعيم</span>
+             </div>
+            </div>
+           </div>
+          </div>
+          <div class="order-1 lg:order-2">
+           <div class="flex items-center gap-3 mb-4"><span class="text-3xl">❌</span>
+            <h2 class="text-xl font-bold text-red-600">الخطأ الشائع</h2>
+           </div>
+           <p class="text-gray-700 text-lg mb-4">"العلاج التنفسي للمرضى فقط"</p>
+           <div class="flex items-center gap-3 mb-4 mt-8"><span class="text-3xl">✅</span>
+            <h2 class="text-xl font-bold text-green-600">الحقيقة</h2>
+           </div>
+           <p class="text-gray-600 leading-relaxed">العلاج التنفسي الوقائي جزء مهم من التخصص. يشمل برامج الإقلاع عن التدخين، تمارين التنفس للرياضيين، تثقيف العاملين في البيئات الملوثة، وفحوصات الكشف المبكر عن أمراض الرئة.</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Summary Box -->
+       <div class="bg-gradient-to-r from-sky-600 to-blue-700 rounded-3xl p-8 lg:p-12 text-white text-center">
+        <h2 class="text-2xl font-bold mb-4">تذكر دائماً</h2>
+        <p class="text-sky-100 text-lg mb-6 max-w-3xl mx-auto">الرعاية التنفسية تخصص طبي متكامل ومستقل، يتطلب سنوات من الدراسة والتدريب، ويقدم خدمات حيوية لا غنى عنها في المنظومة الصحية.</p>
+        <div class="flex flex-wrap justify-center gap-4"><span class="bg-white/20 px-4 py-2 rounded-full">تخصص مستقل</span> <span class="bg-white/20 px-4 py-2 rounded-full">تدريب متخصص</span> <span class="bg-white/20 px-4 py-2 rounded-full">رعاية شاملة</span> <span class="bg-white/20 px-4 py-2 rounded-full">تقنيات متقدمة</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8"><!-- Logo & About -->
+      <div>
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-sky-500 rounded-full flex items-center justify-center">
+         <svg class="w-7 h-7 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C8.5 2 5.5 4.5 4.5 8c-1 3.5 0 7 3 9l1 6h7l1-6c3-2 4-5.5 3-9-1-3.5-4-6-7.5-6z" />
+         </svg>
+        </div><span class="font-bold text-lg">الرعاية التنفسية</span>
+       </div>
+       <p class="text-gray-400 text-sm leading-relaxed">موقع تعليمي شامل عن الرعاية والعلاج التنفسي، موجه للطلاب والمهتمين بالمجال الطبي ولعامة الناس.</p>
+      </div><!-- Quick Links -->
+      <div>
+       <h3 class="font-bold mb-4">روابط سريعة</h3>
+       <ul class="space-y-2 text-sm text-gray-400">
+        <li><button onclick="showSection('home')" class="hover:text-sky-400 transition">الرئيسية</button></li>
+        <li><button onclick="showSection('what')" class="hover:text-sky-400 transition">ما هي الرعاية التنفسية؟</button></li>
+        <li><button onclick="showSection('fields')" class="hover:text-sky-400 transition">المجالات</button></li>
+        <li><button onclick="showSection('specialist')" class="hover:text-sky-400 transition">أخصائي العلاج</button></li>
+       </ul>
+      </div><!-- University Info -->
+      <div>
+       <h3 class="font-bold mb-4">الجامعة الألمانية الدولية - عدن</h3>
+       <div class="flex items-center gap-3 mb-4"><img src="https://i.ibb.co/ZzdKVsqd/image.png" alt="شعار الدفعة" class="w-16 h-16 rounded-lg bg-white p-1" loading="lazy" onerror="this.src=''; this.alt='شعار الدفعة'; this.style.display='none';">
+        <div class="text-sm text-gray-400">
+         <p>كلية العلوم الطبية التطبيقية</p>
+         <p>قسم الرعاية التنفسية</p>
+        </div>
+       </div>
+      </div><!-- Contact -->
+      <div>
+       <h3 class="font-bold mb-4">معلومات التواصل</h3>
+       <ul class="space-y-3 text-sm text-gray-400">
+        <li class="flex items-start gap-2"><span class="text-sky-400">📍</span> <span>عدن، جولة السفينة، جوار مستشفى عدن الألماني</span></li>
+        <li class="flex items-center gap-2"><span class="text-sky-400">📞</span> <span dir="ltr">+967 774 655 581</span></li>
+        <li class="flex items-center gap-2"><span class="text-sky-400">🌐</span> <a href="https://agiu-edu.net/contact-us/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition">agiu-edu.net</a></li>
+       </ul>
+      </div>
+     </div>
+     <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-gray-500 text-sm">© 2026 جميع الحقوق محفوظة - الجامعة الألمانية الدولية - عدن</p>
+      <p id="developer-credit" class="text-gray-500 text-sm">Developed by <span class="text-sky-400 font-medium">Malek</span></p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      site_title: 'الرعاية التنفسية',
+      hero_subtitle: 'علم وهندسة التنفس الإنساني',
+      developer_name: 'Malek',
+      primary_color: '#0369a1',
+      secondary_color: '#22c55e',
+      text_color: '#1f2937',
+      background_color: '#f9fafb',
+      accent_color: '#0ea5e9'
+    };
+    
+    let config = { ...defaultConfig };
+    let currentSection = 'home';
+    
+    // Navigation functions
+    function showSection(sectionId) {
+      // Hide all sections
+      document.querySelectorAll('.section-content').forEach(section => {
+        section.classList.add('hidden');
+      });
+      
+      // Show selected section
+      const targetSection = document.getElementById('section-' + sectionId);
+      if (targetSection) {
+        targetSection.classList.remove('hidden');
+      }
+      
+      // Update nav active state
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.dataset.section === sectionId) {
+          link.classList.add('active');
+        }
+      });
+      
+      currentSection = sectionId;
+      
+      // Scroll to top
+      document.getElementById('app').scrollTop = 0;
+    }
+    
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+    
+    // Element SDK Integration
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      
+      // Update hero title
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) {
+        heroTitle.textContent = config.site_title || defaultConfig.site_title;
+      }
+      
+      // Update nav title
+      const navTitle = document.getElementById('nav-title');
+      if (navTitle) {
+        navTitle.textContent = config.site_title || defaultConfig.site_title;
+      }
+      
+      // Update hero subtitle
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      if (heroSubtitle) {
+        heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      }
+      
+      // Update developer credit
+      const developerCredit = document.getElementById('developer-credit');
+      if (developerCredit) {
+        developerCredit.innerHTML = `Developed by <span class="text-sky-400 font-medium">${config.developer_name || defaultConfig.developer_name}</span>`;
+      }
+    }
+    
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              cfg.primary_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            }
+          },
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              cfg.secondary_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            }
+          },
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              cfg.accent_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['site_title', cfg.site_title || defaultConfig.site_title],
+        ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle],
+        ['developer_name', cfg.developer_name || defaultConfig.developer_name]
+      ]);
+    }
+    
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+    
+    // Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js');
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c05248d367e18a5',t:'MTc2ODgxMzIzNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
